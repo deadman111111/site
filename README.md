@@ -1,1 +1,3 @@
 # projectForExam
+
+print(Мы справимся!)
