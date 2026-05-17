@@ -2,7 +2,7 @@
 
 Сайт/приложение для людей, которые хотят посетить какую либо страну в качестве путешествия, либо переезда.
 
-[🇬🇧 English version](./README.en.md)
+[🇺🇸 English version](./README.en.md) - english version
 
 ## Макет проекта
 
