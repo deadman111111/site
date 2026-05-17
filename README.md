@@ -2,6 +2,8 @@
 
 Сайт/приложение для людей, которые хотят посетить какую либо страну в качестве путешествия, либо переезда.
 
+[🇬🇧 English version](./README.en.md)
+
 ## Макет проекта
 
 [Figma](https://www.figma.com/design/iLnxoMt7hgdHLRPGncj2sh/projForExam?node-id=0-1&t=G5Wgi0g7sXihW80r-1)
