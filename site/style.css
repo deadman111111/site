@@ -69,21 +69,128 @@ header{
     color: black;
 }
 
-main{
-    background: var(--main);
-    margin: 46px 210px 0px 210px;
-    border-radius: 16px;
-    padding: 20px;
-    height: 600px;
+main {
+  background: var(--main);
+  margin: 46px 210px 0 210px;
+  border-radius: 16px;
+  padding: 20px 40px;
+  height: 600px;
 }
 
-.map{
-    border: 2px dashed black;
-    border-radius: 16px;
+.wind {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
-.map img{
-    width: 1456px;
-    height: 595px;
-    border-radius: 16px;
+.map {
+  border-radius: 16px;
+  overflow: hidden;
+  position: relative; /* важно для позиционирования точек */
+}
+
+.map img {
+  width: 1420px;
+  height: 600px;
+  border-radius: 16px;
+  display: block;
+}
+
+/* Контейнер точек */
+.map-points {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none; /* чтобы клики проходили контейнеру, но не мешали точкам */
+}
+
+/* Пульсирующая зелёная точка */
+.map-point {
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--point-green);
+  box-shadow: 0 0 0 0 rgba(46, 204, 113, 0.7);
+  cursor: pointer;
+  pointer-events: auto;
+  transform: translate(-50%, -50%); /* центрируем по координатам */
+  animation: pulse 1.5s infinite;
+}
+
+.map-point:hover {
+  background: var(--point-green-light);
+}
+
+@keyframes pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(46, 204, 113, 0.7);
+  }
+  70% {
+    box-shadow: 0 0 0 10px rgba(46, 204, 113, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(46, 204, 113, 0);
+  }
+}
+
+/* Модальное окно */
+.modal {
+  display: none;
+  position: fixed;
+  z-index: 1000;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  overflow: auto;
+  background-color: rgba(0, 0, 0, 0.5);
+}
+
+.modal-content {
+  background-color: #fff;
+  margin: 8% auto;
+  padding: 20px;
+  border-radius: 16px;
+  width: 60%;
+  max-width: 800px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+.modal-content h2 {
+  margin-top: 0;
+  margin-bottom: 12px;
+  color: #333;
+}
+
+.modal-content p {
+  line-height: 1.5;
+}
+
+.close {
+  color: #aaa;
+  float: right;
+  font-size: 32px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.close:hover {
+  color: #000;
+}
+
+.map-tooltip {
+  position: fixed;
+  z-index: 2000;
+  background: rgba(0, 0, 0, 0.85);
+  color: #fff;
+  padding: 6px 10px;
+  border-radius: 8px;
+  font-size: 14px;
+  pointer-events: none;
+  white-space: nowrap;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
 }

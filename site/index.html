@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -7,8 +8,9 @@
     <link rel="shortcut icon" href="img/logo.png" type="image/x-icon">
     <title>TripMap | Следуй на мечтой</title>
 </head>
+
 <body>
-    
+
     <header>
         <div class="block">
             <div class="d1">
@@ -30,9 +32,31 @@
         <div class="wind">
             <div class="map">
                 <img src="img/r_map.png" alt="">
+                <!-- Контейнер для точек -->
+                <div class="map-points">
+                    <!-- Точка: Турция -->
+                    <div class="map-point" data-country="turkey" data-name="Турция" style="left: 65%; top: 45%;"></div>
+                    <!-- Точка: Вьетнам -->
+                    <div class="map-point" data-country="vietnam" data-name="Вьетнам" style="left: 78%; top: 38%;"></div>
+                    <!-- Можно добавить больше точек -->
+                </div>
             </div>
         </div>
     </main>
 
+    <div id="mapTooltip" class="map-tooltip" style="display: none;"></div>
+
+    <div id="countryModal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2 id="modalTitle">Страна</h2>
+            <div id="modalContent">
+                Здесь будет информация о стране: виза, въезд, требования и т.п.
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
 </body>
+
 </html>
