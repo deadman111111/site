@@ -74,4 +74,16 @@ main{
     margin: 46px 210px 0px 210px;
     border-radius: 16px;
     padding: 20px;
+    height: 600px;
+}
+
+.map{
+    border: 2px dashed black;
+    border-radius: 16px;
+}
+
+.map img{
+    width: 1456px;
+    height: 595px;
+    border-radius: 16px;
 }
