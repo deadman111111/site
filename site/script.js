@@ -20,10 +20,79 @@ const countryData = {
       <p>Безвизовый режим для россиян до 15 дней.</p>
       <p>При необходимости можно оформить электронную визу.</p>
     `
+  },
+  "egipet": {
+    title: "Египет",
+    text: `
+      <p>Безвизовый режим для россиян до 15 дней.</p>
+      <p>При необходимости можно оформить электронную визу.</p>
+    `
+  },
+  "japan": {
+    title: "Япония",
+    text: `
+      <p>Безвизовый режим для россиян до 15 дней.</p>
+      <p>При необходимости можно оформить электронную визу.</p>
+    `
+  },
+  "india": {
+    title: "Индия",
+    text: `
+      <p>Безвизовый режим для россиян до 15 дней.</p>
+      <p>При необходимости можно оформить электронную визу.</p>
+    `
+  },
+  "indonezia": {
+    title: "Индонезия",
+    text: `
+      <p>Безвизовый режим для россиян до 15 дней.</p>
+      <p>При необходимости можно оформить электронную визу.</p>
+    `
+  },
+  "australia": {
+    title: "Австралия",
+    text: `
+      <p>Безвизовый режим для россиян до 15 дней.</p>
+      <p>При необходимости можно оформить электронную визу.</p>
+    `
+  },
+  "uar": {
+    title: "ЮАР",
+    text: `
+      <p>Безвизовый режим для россиян до 15 дней.</p>
+      <p>При необходимости можно оформить электронную визу.</p>
+    `
+  },
+  "uae": {
+    title: "ОАЭ",
+    text: `
+      <p>Безвизовый режим для россиян до 15 дней.</p>
+      <p>При необходимости можно оформить электронную визу.</p>
+    `
+  },
+  "china": {
+    title: "Китай",
+    text: `
+      <p>Безвизовый режим для россиян до 15 дней.</p>
+      <p>При необходимости можно оформить электронную визу.</p>
+    `
+  },
+  "kenya": {
+    title: "Кения",
+    text: `
+      <p>Безвизовый режим для россиян до 15 дней.</p>
+      <p>При необходимости можно оформить электронную визу.</p>
+    `
+  },
+  "khazahstan": {
+    title: "Казахстан",
+    text: `
+      <p>Безвизовый режим для россиян до 15 дней.</p>
+      <p>При необходимости можно оформить электронную визу.</p>
+    `
   }
 };
 
-// Функция открытия модального окна для страны
 function openCountryModal(countryKey) {
   if (countryData[countryKey]) {
     title.textContent = countryData[countryKey].title;
@@ -33,44 +102,36 @@ function openCountryModal(countryKey) {
   }
 }
 
-// Обработка всех точек на карте
 document.querySelectorAll(".map-point").forEach(point => {
-  // Показ тултипа при наведении
   point.addEventListener("mouseenter", function (e) {
     const countryName = this.getAttribute("data-name");
     tooltip.textContent = countryName;
     tooltip.style.display = "block";
 
-    // Позиционируем над курсором
     tooltip.style.left = (e.clientX + 10) + "px";
     tooltip.style.top = (e.clientY + 10) + "px";
   });
 
-  // Следование тултипа за мышью
   point.addEventListener("mousemove", function (e) {
     tooltip.style.left = (e.clientX + 10) + "px";
     tooltip.style.top = (e.clientY + 10) + "px";
   });
 
-  // Скрытие тултипа при уходе мыши
   point.addEventListener("mouseleave", function () {
     tooltip.style.display = "none";
   });
 
-  // Клик по точке — открытие модалки
   point.addEventListener("click", function () {
     const countryKey = this.getAttribute("data-country");
     openCountryModal(countryKey);
   });
 });
 
-// Закрыть модалку по крестику
 span.onclick = function () {
   modal.style.display = "none";
   document.body.style.overflow = "";
 };
 
-// Закрыть модалку по клику вне окна
 window.onclick = function (event) {
   if (event.target === modal) {
     modal.style.display = "none";
