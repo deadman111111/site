@@ -1,0 +1,96 @@
+<mxfile host="Electron" agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) draw.io/28.0.6 Chrome/138.0.7204.100 Electron/37.2.3 Safari/537.36" version="28.0.6">
+  <diagram name="Страница — 1" id="B3RCrTsSeiZeTXcp_z1f">
+    <mxGraphModel dx="629" dy="924" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="ckX5mOP6quOTn2H5W59A-5" value="" style="group" vertex="1" connectable="0" parent="1">
+          <mxGeometry x="567" y="120" width="210" height="140" as="geometry" />
+        </mxCell>
+        <mxCell id="ckX5mOP6quOTn2H5W59A-3" value="&quot;Пользователь&quot;&lt;br&gt;Удаленный терминал" style="verticalAlign=top;align=center;spacingTop=8;spacingLeft=2;spacingRight=12;shape=cube;size=10;direction=south;fontStyle=4;html=1;whiteSpace=wrap;" vertex="1" parent="ckX5mOP6quOTn2H5W59A-5">
+          <mxGeometry width="210" height="140" as="geometry" />
+        </mxCell>
+        <mxCell id="ckX5mOP6quOTn2H5W59A-4" value="Веб-страница&lt;br&gt;Кнопка &quot;Info&quot;" style="shape=module;align=left;spacingLeft=20;align=center;verticalAlign=top;whiteSpace=wrap;html=1;" vertex="1" parent="ckX5mOP6quOTn2H5W59A-5">
+          <mxGeometry x="30" y="60" width="124" height="62" as="geometry" />
+        </mxCell>
+        <mxCell id="ckX5mOP6quOTn2H5W59A-6" value="" style="group" vertex="1" connectable="0" parent="1">
+          <mxGeometry x="567" y="295" width="210" height="140" as="geometry" />
+        </mxCell>
+        <mxCell id="ckX5mOP6quOTn2H5W59A-7" value="&quot;Пользователь&quot;&lt;br&gt;Удаленный терминал" style="verticalAlign=top;align=center;spacingTop=8;spacingLeft=2;spacingRight=12;shape=cube;size=10;direction=south;fontStyle=4;html=1;whiteSpace=wrap;" vertex="1" parent="ckX5mOP6quOTn2H5W59A-6">
+          <mxGeometry width="210" height="140" as="geometry" />
+        </mxCell>
+        <mxCell id="ckX5mOP6quOTn2H5W59A-8" value="Веб-страница&lt;br&gt;Кнопка &quot;Translation&quot;" style="shape=module;align=left;spacingLeft=20;align=center;verticalAlign=top;whiteSpace=wrap;html=1;" vertex="1" parent="ckX5mOP6quOTn2H5W59A-6">
+          <mxGeometry x="30" y="60" width="124" height="62" as="geometry" />
+        </mxCell>
+        <mxCell id="ckX5mOP6quOTn2H5W59A-10" value="" style="group" vertex="1" connectable="0" parent="1">
+          <mxGeometry x="567" y="647" width="210" height="140" as="geometry" />
+        </mxCell>
+        <mxCell id="ckX5mOP6quOTn2H5W59A-11" value="&quot;Пользователь&quot;&lt;br&gt;Удаленный терминал" style="verticalAlign=top;align=center;spacingTop=8;spacingLeft=2;spacingRight=12;shape=cube;size=10;direction=south;fontStyle=4;html=1;whiteSpace=wrap;" vertex="1" parent="ckX5mOP6quOTn2H5W59A-10">
+          <mxGeometry width="210" height="140" as="geometry" />
+        </mxCell>
+        <mxCell id="ckX5mOP6quOTn2H5W59A-12" value="Веб-страница&lt;br&gt;Кнопка &quot;Support&quot;" style="shape=module;align=left;spacingLeft=20;align=center;verticalAlign=top;whiteSpace=wrap;html=1;" vertex="1" parent="ckX5mOP6quOTn2H5W59A-10">
+          <mxGeometry x="30" y="60" width="124" height="62" as="geometry" />
+        </mxCell>
+        <mxCell id="ckX5mOP6quOTn2H5W59A-13" value="" style="group" vertex="1" connectable="0" parent="1">
+          <mxGeometry x="567" y="469" width="210" height="140" as="geometry" />
+        </mxCell>
+        <mxCell id="ckX5mOP6quOTn2H5W59A-14" value="&quot;Пользователь&quot;&lt;br&gt;Удаленный терминал" style="verticalAlign=top;align=center;spacingTop=8;spacingLeft=2;spacingRight=12;shape=cube;size=10;direction=south;fontStyle=4;html=1;whiteSpace=wrap;" vertex="1" parent="ckX5mOP6quOTn2H5W59A-13">
+          <mxGeometry width="210" height="140" as="geometry" />
+        </mxCell>
+        <mxCell id="ckX5mOP6quOTn2H5W59A-15" value="Веб-страница&lt;br&gt;Кнопка &quot;Login/Registration&quot;" style="shape=module;align=left;spacingLeft=20;align=center;verticalAlign=top;whiteSpace=wrap;html=1;" vertex="1" parent="ckX5mOP6quOTn2H5W59A-13">
+          <mxGeometry x="30" y="60" width="124" height="62" as="geometry" />
+        </mxCell>
+        <mxCell id="ckX5mOP6quOTn2H5W59A-17" value="" style="group" vertex="1" connectable="0" parent="1">
+          <mxGeometry x="999" y="360" width="330" height="220" as="geometry" />
+        </mxCell>
+        <mxCell id="ckX5mOP6quOTn2H5W59A-18" value="&quot;Сервер&quot;&lt;br&gt;Домашний сервер" style="verticalAlign=top;align=center;spacingTop=8;spacingLeft=2;spacingRight=12;shape=cube;size=10;direction=south;fontStyle=4;html=1;whiteSpace=wrap;" vertex="1" parent="ckX5mOP6quOTn2H5W59A-17">
+          <mxGeometry width="330" height="220" as="geometry" />
+        </mxCell>
+        <mxCell id="ckX5mOP6quOTn2H5W59A-31" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0;entryY=0.5;entryDx=0;entryDy=0;dashed=1;" edge="1" parent="ckX5mOP6quOTn2H5W59A-17" source="ckX5mOP6quOTn2H5W59A-19" target="ckX5mOP6quOTn2H5W59A-20">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ckX5mOP6quOTn2H5W59A-19" value="script.js" style="shape=module;align=left;spacingLeft=20;align=center;verticalAlign=top;whiteSpace=wrap;html=1;" vertex="1" parent="ckX5mOP6quOTn2H5W59A-17">
+          <mxGeometry x="20" y="61" width="103.43" height="51.71" as="geometry" />
+        </mxCell>
+        <mxCell id="ckX5mOP6quOTn2H5W59A-20" value="&quot;База данных&quot;" style="html=1;whiteSpace=wrap;" vertex="1" parent="ckX5mOP6quOTn2H5W59A-17">
+          <mxGeometry x="200" y="100" width="110" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="ckX5mOP6quOTn2H5W59A-21" value="" style="group" vertex="1" connectable="0" parent="1">
+          <mxGeometry x="230" y="400" width="210" height="140" as="geometry" />
+        </mxCell>
+        <mxCell id="ckX5mOP6quOTn2H5W59A-22" value="&quot;Пользователь&quot;&lt;br&gt;Удаленный терминал" style="verticalAlign=top;align=center;spacingTop=8;spacingLeft=2;spacingRight=12;shape=cube;size=10;direction=south;fontStyle=4;html=1;whiteSpace=wrap;" vertex="1" parent="ckX5mOP6quOTn2H5W59A-21">
+          <mxGeometry width="210" height="140" as="geometry" />
+        </mxCell>
+        <mxCell id="ckX5mOP6quOTn2H5W59A-23" value="Веб-страница&lt;div&gt;style.css&lt;br&gt;index.html&lt;/div&gt;" style="shape=module;align=left;spacingLeft=20;align=center;verticalAlign=top;whiteSpace=wrap;html=1;" vertex="1" parent="ckX5mOP6quOTn2H5W59A-21">
+          <mxGeometry x="30" y="60" width="124" height="62" as="geometry" />
+        </mxCell>
+        <mxCell id="ckX5mOP6quOTn2H5W59A-27" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.478;entryY=0.997;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="ckX5mOP6quOTn2H5W59A-22" target="ckX5mOP6quOTn2H5W59A-3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ckX5mOP6quOTn2H5W59A-28" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0;entryY=0;entryDx=75;entryDy=210;entryPerimeter=0;" edge="1" parent="1" source="ckX5mOP6quOTn2H5W59A-22" target="ckX5mOP6quOTn2H5W59A-7">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ckX5mOP6quOTn2H5W59A-29" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0;entryY=0;entryDx=75;entryDy=210;entryPerimeter=0;" edge="1" parent="1" source="ckX5mOP6quOTn2H5W59A-22" target="ckX5mOP6quOTn2H5W59A-14">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ckX5mOP6quOTn2H5W59A-30" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0;entryY=0;entryDx=75;entryDy=210;entryPerimeter=0;" edge="1" parent="1" source="ckX5mOP6quOTn2H5W59A-22" target="ckX5mOP6quOTn2H5W59A-11">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ckX5mOP6quOTn2H5W59A-33" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0;entryY=0;entryDx=115;entryDy=330;entryPerimeter=0;" edge="1" parent="1" source="ckX5mOP6quOTn2H5W59A-3" target="ckX5mOP6quOTn2H5W59A-18">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ckX5mOP6quOTn2H5W59A-34" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0;entryY=0;entryDx=115;entryDy=330;entryPerimeter=0;" edge="1" parent="1" source="ckX5mOP6quOTn2H5W59A-7" target="ckX5mOP6quOTn2H5W59A-18">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ckX5mOP6quOTn2H5W59A-35" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0;entryY=0;entryDx=115;entryDy=330;entryPerimeter=0;" edge="1" parent="1" source="ckX5mOP6quOTn2H5W59A-14" target="ckX5mOP6quOTn2H5W59A-18">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="970" y="520" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ckX5mOP6quOTn2H5W59A-37" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0;entryY=0;entryDx=115;entryDy=330;entryPerimeter=0;" edge="1" parent="1" source="ckX5mOP6quOTn2H5W59A-11" target="ckX5mOP6quOTn2H5W59A-18">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
