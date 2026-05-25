@@ -6,9 +6,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="style.css">
     <link rel="shortcut icon" href="img/logo.png" type="image/x-icon">
-    <title>TripMap | Следуй на мечтой</title>
+    <title data-i18n="title">TripMap | Следуй на мечтой</title>
     <script src="https://api-maps.yandex.ru/2.1/?apikey=f20a102c-e254-4a85-9001-3827e349e65e&lang=ru_RU"
         type="text/javascript"></script>
+    <script src="https://cdn.jsdelivr.net/npm/i18next@23.11.5/i18next.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/i18next-http-backend@2.5.2/i18nextHttpBackend.min.js"></script>
 </head>
 
 <body>
@@ -16,16 +18,16 @@
     <header>
         <div class="block">
             <div class="d1">
-                <button>Рус <img src="img/globus.png" alt="" class="imgg"></button>
-                <button>Поддержка <img src="img/robot.png" alt="" class="imgg"></button>
+                <button data-lang-btn>Рус <img src="img/globus.png" alt="" class="imgg"></button>
+                <button data-i18n="header.support">Поддержка <img src="img/robot.png" alt="" class="imgg"></button>
                 <div class="info-wrap">
                     <button id="infoBtn" type="button" aria-label="Информация" class="info-btn">
                         <img src="img/info.png" alt="" class="imgg">
                     </button>
 
                     <div class="info-popup" id="infoPopup" aria-hidden="true">
-                        <div class="info-popup__title">Краткая информация</div>
-                        <div class="info-popup__text">
+                        <div class="info-popup__title" data-i18n="header.infoTitle">Краткая информация</div>
+                        <div class="info-popup__text" data-i18n="header.infoText">
                             Нажмите на точку на карте, чтобы узнать информацию о визовых требованиях страны.
                             <br><br>
                             🟢 Зелёная — без визы
@@ -41,8 +43,8 @@
                 <img src="img/tripmap.png" alt="" class="logoimg">
             </div>
             <div class="d3">
-                <a href="">Регистрация</a>
-                <button>Вход</button>
+                <a href="" data-i18n="header.registration">Регистрация</a>
+                <button data-i18n="header.login">Вход</button>
             </div>
         </div>
     </header>
@@ -56,14 +58,15 @@
     <div id="countryModal" class="modal" style="display: none;">
         <div class="modal-content">
             <span class="close">&times;</span>
-            <h2 id="modalTitle">Страна</h2>
-            <div id="modalContent">
+            <h2 id="modalTitle" data-i18n="modal.defaultTitle">Страна</h2>
+            <div id="modalContent" data-i18n="modal.defaultContent">
                 Здесь будет информация о стране: виза, въезд, требования и т.п.
             </div>
         </div>
     </div>
 
     <script src="script.js"></script>
+    <script src="js/translator.js"></script>
 </body>
 
 </html>

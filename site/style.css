@@ -437,115 +437,247 @@ main {
 }
 
 /* Адаптивность */
-@media (max-width: 1024px) {
-    header, main {
-        margin-left: 100px;
-        margin-right: 100px;
+/* Адаптация для 1400px и ниже */
+@media (max-width: 1400px) {
+    header {
+        margin: 30px 100px;
+        padding: 25px 40px;
+    }
+
+    main {
+        margin: 0 100px 20px 100px;
+        height: 600px;
+    }
+
+    /* Контейнер - вертикальная колонка */
+    .block {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 20px;
+        width: 100%;
+    }
+
+    /* === СТРОКА 1: ЛОГОТИП === */
+    .d2 {
+        position: static !important;
+        transform: none !important;
+        left: auto;
+        right: auto;
+        order: 1;
+        width: auto;
+        margin: 0;
+    }
+
+    .d2 .logoimg {
+        width: 130px;
+        height: auto;
+    }
+
+    /* === СТРОКА 2: Рус | Поддержка | Инфо === */
+    .d1 {
+        order: 2;
+        display: flex;
+        flex-direction: row;
+        flex-wrap: nowrap;
+        justify-content: center;
+        align-items: center;
+        gap: 20px;  /* РАВНОЕ расстояние между кнопками */
+        width: 100%;
+    }
+
+    /* Сброс десктопных отступов */
+    .d1 button + button {
+        margin-left: 0 !important;
+    }
+
+    .info-wrap {
+        margin-left: 0 !important;
+    }
+
+    /* === СТРОКА 3: Регистрация | Вход === */
+    .d3 {
+        order: 3;
+        display: flex;
+        flex-direction: row;
+        flex-wrap: nowrap;
+        justify-content: center;
+        align-items: center;  /* ALIGN ITEMS CENTER */
+        gap: 20px;  /* Равное расстояние */
+        width: 100%;
+    }
+
+    .d3 a {
+        margin-right: 0 !important;
+    }
+
+    /* Размеры кнопок */
+    .block button,
+    .d3 button {
+        height: 55px;
+        font-size: 20px;
+        padding: 10px 18px;
+        white-space: nowrap;
+    }
+
+    .block .imgg {
+        width: 38px;
+        height: 38px;
+    }
+
+    .info-btn {
+        width: 55px;
+        height: 55px;
+        padding: 0;
     }
 }
 
-@media (max-width: 768px) {
-    header, main {
-        margin: 20px 15px;
-        padding: 15px 20px;
+/* Адаптация для 1280px и ниже */
+@media (max-width: 1280px) {
+    header {
+        margin: 25px 50px;
+        padding: 25px 30px;
     }
-    
-    .block {
-        flex-wrap: wrap;
+
+    main {
+        margin: 0 50px 20px 50px;
+    }
+
+    .d2 .logoimg {
+        width: 120px;
+    }
+
+    .d1, .d3 {
+        gap: 18px;
+    }
+
+    .block button,
+    .d3 button {
+        height: 52px;
+        font-size: 19px;
+        padding: 10px 15px;
+    }
+
+    .block .imgg {
+        width: 36px;
+        height: 36px;
+    }
+
+    .info-btn {
+        width: 52px;
+        height: 52px;
+    }
+}
+
+/* Адаптация для 1024px и ниже */
+@media (max-width: 1024px) {
+    header {
+        margin: 20px 30px;
+        padding: 20px 20px;
+    }
+
+    main {
+        margin: 0 30px 20px 30px;
+    }
+
+    .d2 .logoimg {
+        width: 110px;
+    }
+
+    .d1, .d3 {
         gap: 15px;
     }
-    
-    .block button {
-        height: 50px;
-        font-size: 18px;
-        padding: 8px 12px;
-    }
-    
-    .block .imgg {
-        width: 35px;
-        height: 35px;
-    }
-    
-    .d1 button + button {
-        margin-left: 15px;
-    }
-    
-    .d3 a {
-        font-size: 18px;
-        margin-right: 10px;
-    }
-    
+
+    .block button,
     .d3 button {
         height: 50px;
         font-size: 18px;
-        padding: 8px 20px;
+        padding: 8px 14px;
     }
-    
-    main {
-        height: 500px;
+
+    .block .imgg {
+        width: 34px;
+        height: 34px;
     }
-    
-    .modal-content {
-        margin: 10% auto;
-        padding: 25px 20px;
-        width: 95%;
-    }
-    
-    .modal-content h2 {
-        font-size: 26px;
-    }
-    
-    .close {
-        right: 15px;
-        top: 15px;
-        font-size: 30px;
-        width: 32px;
-        height: 32px;
-    }
-    
-    .modal-content #modalContent {
-        font-size: 15px;
+
+    .info-btn {
+        width: 50px;
+        height: 50px;
     }
 }
 
-@media (max-width: 480px) {
-    header, main {
-        margin: 10px 10px;
-        padding: 12px 15px;
+/* Адаптация для 768px и ниже */
+@media (max-width: 768px) {
+    header {
+        margin: 20px 15px;
+        padding: 20px 15px;
     }
-    
-    .block {
-        flex-direction: column;
-        gap: 10px;
-    }
-    
-    .block .d2 {
-        position: static;
-        transform: none;
-        margin: 10px 0;
-    }
-    
-    .d1 {
-        justify-content: center;
-        width: 100%;
-    }
-    
-    .d3 {
-        justify-content: center;
-        width: 100%;
-        display: flex;
-    }
-    
+
     main {
-        height: 400px;
+        margin: 0 15px 20px 15px;
     }
-    
-    .modal-content h2 {
-        font-size: 22px;
+
+    .d2 .logoimg {
+        width: 100px;
     }
-    
-    .modal-content #modalContent {
-        font-size: 14px;
-        text-align: left;
+
+    .d1, .d3 {
+        gap: 15px;
+    }
+
+    .block button,
+    .d3 button {
+        height: 48px;
+        font-size: 17px;
+        padding: 8px 12px;
+    }
+
+    .block .imgg {
+        width: 32px;
+        height: 32px;
+    }
+
+    .info-btn {
+        width: 48px;
+        height: 48px;
     }
 }
+
+/* Адаптация для 480px и ниже */
+@media (max-width: 480px) {
+    header {
+        margin: 15px 10px;
+        padding: 15px 10px;
+    }
+
+    main {
+        margin: 0 10px 20px 10px;
+    }
+
+    .d2 .logoimg {
+        width: 90px;
+    }
+
+    .d1, .d3 {
+        gap: 12px;
+    }
+
+    .block button,
+    .d3 button {
+        height: 45px;
+        font-size: 16px;
+        padding: 8px 10px;
+    }
+
+    .block .imgg {
+        width: 28px;
+        height: 28px;
+    }
+
+    .info-btn {
+        width: 45px;
+        height: 45px;
+    }
+}
+

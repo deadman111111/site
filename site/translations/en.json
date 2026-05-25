@@ -1,0 +1,20 @@
+{
+  "lang": "Eng",
+  "title": "TripMap | Follow Your Dream",
+  "header": {
+    "support": "Support",
+    "registration": "Registration",
+    "login": "Login",
+    "infoBtn": "Information",
+    "infoTitle": "Quick Info",
+    "infoText": "Click on a point on the map to learn about the country's visa requirements.<br><br>🟢 Green — visa-free<br>🟡 Yellow — easy visa<br>🔴 Red — complex visa"
+  },
+  "modal": {
+    "close": "×",
+    "defaultTitle": "Country",
+    "defaultContent": "Country information will appear here: visa, entry, requirements, etc."
+  },
+  "tooltip": {
+    "loading": "Loading..."
+  }
+}
