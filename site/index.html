@@ -1,12 +1,12 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ru">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="style.css">
     <link rel="shortcut icon" href="img/logo.png" type="image/x-icon">
-    <title data-i18n="title">TripMap | Следуй на мечтой</title>
+    <title data-i18n="title">TripMap | Следуй за мечтой</title>
     <script src="https://api-maps.yandex.ru/2.1/?apikey=f20a102c-e254-4a85-9001-3827e349e65e&lang=ru_RU"
         type="text/javascript"></script>
     <script src="https://cdn.jsdelivr.net/npm/i18next@23.11.5/i18next.min.js"></script>
@@ -39,13 +39,180 @@
                     </div>
                 </div>
             </div>
+
             <div class="d2">
-                <img src="img/tripmap.png" alt="" class="logoimg">
+                <img src="img/tripmap.png" alt="TripMap Logo" class="logoimg">
             </div>
+
             <div class="d3">
-                <a href="" data-i18n="header.registration">Регистрация</a>
-                <button data-i18n="header.login">Вход</button>
+                <!-- Кнопки для незарегистрированных -->
+                <div id="authButtons">
+                    <a href="#" id="regBtn">Регистрация</a>
+                    <button id="loginBtn">Вход</button>
+                </div>
+
+                <!-- Информация о пользователе с выпадающим меню -->
+                <div id="userInfo" style="display: none;">
+                    <div class="user-menu">
+                        <div class="user-name-wrapper" id="userNameWrapper">
+                            <span id="userName"></span>
+                            <img src="img/avatarka-default.png" alt="Avatar" class="user-avatar-small"
+                                id="userAvatarSmall">
+                        </div>
+
+                        <!-- Выпадающее меню -->
+                        <div class="user-dropdown" id="userDropdown">
+                            <div class="dropdown-user-info">
+                                <img src="img/avatarka-default.png" alt="Avatar" id="dropdownAvatar">
+                                <span class="dropdown-user-name" id="dropdownUserName"></span>
+                            </div>
+
+                            <div class="dropdown-item" id="profileBtn">
+                                <span>Профиль</span>
+                            </div>
+
+                            <div class="dropdown-item" id="favoritesBtn">
+                                <span>Избранное</span>
+                            </div>
+
+                            <div class="dropdown-divider"></div>
+
+                            <div class="dropdown-logout" id="dropdownLogout">
+                                <span>Выйти</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
             </div>
+
+            <!-- Модальное окно регистрации -->
+            <div id="regModal" class="modal-window" style="display: none;">
+                <div class="modal-window-content">
+                    <span class="close-modal">&times;</span>
+                    <h2>Регистрация</h2>
+                    <form id="regForm">
+                        <input type="text" id="regLogin" placeholder="Логин" required>
+                        <input type="password" id="regPassword" placeholder="Пароль" required>
+                        <input type="password" id="regPasswordRepeat" placeholder="Повторный пароль" required>
+                        <button type="submit">Зарегистрироваться</button>
+                    </form>
+                    <div id="regMessage"></div>
+                </div>
+            </div>
+
+            <!-- Модальное окно входа -->
+            <div id="loginModal" class="modal-window" style="display: none;">
+                <div class="modal-window-content">
+                    <span class="close-modal">&times;</span>
+                    <h2>Вход</h2>
+                    <form id="loginForm">
+                        <input type="text" id="loginName" placeholder="Логин" required>
+                        <input type="password" id="loginPassword" placeholder="Пароль" required>
+                        <button type="submit">Войти</button>
+                    </form>
+                    <div id="loginMessage"></div>
+                </div>
+            </div>
+
+            <!-- Модальное окно ограничения -->
+            <div id="limitModal" class="modal-window" style="display: none;">
+                <div class="modal-window-content">
+                    <span class="close-modal">&times;</span>
+                    <h2>Требуется регистрация</h2>
+                    <div class="limit-modal-text">
+                        <p>Незарегистрированные пользователи могут просматривать только одну страну.</p>
+                        <p>Пожалуйста, зарегистрируйтесь или войдите, чтобы получить полный доступ.</p>
+                    </div>
+                    <div class="limit-modal-buttons">
+                        <button id="goToReg">Зарегистрироваться</button>
+                        <button id="goToLogin">Войти</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Модальное окно профиля -->
+            <div id="profileModal" class="modal-window" style="display: none;">
+                <div class="modal-window-content profile-modal">
+                    <span class="close-modal">&times;</span>
+                    <h2>Профиль</h2>
+
+                    <div class="profile-avatar-section">
+                        <div class="avatar-wrapper">
+                            <img src="img/avatarka-default.png" alt="Avatar" class="profile-avatar" id="profileAvatar">
+                            <div class="avatar-overlay" id="changeAvatarOverlay">
+                                <img src="img/camera.png" alt="📷" class="camera-icon">
+                            </div>
+                        </div>
+                        <input type="file" id="avatarInput" accept="image/*" style="display: none;">
+                    </div>
+
+                    <div class="profile-username" id="profileUsername"></div>
+
+                    <div class="profile-section">
+                        <button class="profile-action-btn" id="editDataBtn">
+                            <span>Изменить данные</span>
+                            <img src="img/Editing.png" alt="Карандаш" class="action-icon">
+                        </button>
+                    </div>
+
+                    <div class="profile-info-item">
+                        <span data-i18n="profile.currentLanguage">Текущий язык интерфейса: </span>
+                        <select id="languageSelect" class="language-select">
+                            <option value="ru">Русский 🇷🇺</option>
+                            <option value="en">English 🇬</option>
+                        </select>
+                    </div>
+
+                    <div class="profile-section">
+                        <button class="profile-action-btn" id="changePasswordBtn">
+                            <span>Смена пароля</span>
+                            <img src="img/Change password.png" alt="Замок" class="action-icon">
+                        </button>
+                    </div>
+
+                    <div id="profileMessage"></div>
+                </div>
+            </div>
+
+            <!-- Модальное окно редактирования данных -->
+            <div id="editDataModal" class="modal-window" style="display: none;">
+                <div class="modal-window-content">
+                    <span class="close-modal">&times;</span>
+                    <h2>Изменить данные</h2>
+                    <form id="editDataForm">
+                        <input type="text" id="editLogin" placeholder="Новый логин" required>
+                        <button type="submit">Сохранить</button>
+                    </form>
+                    <div id="editDataMessage"></div>
+                </div>
+            </div>
+
+            <!-- Модальное окно смены пароля -->
+            <div id="changePasswordModal" class="modal-window" style="display: none;">
+                <div class="modal-window-content">
+                    <span class="close-modal">&times;</span>
+                    <h2>Смена пароля</h2>
+                    <form id="changePasswordForm">
+                        <input type="password" id="currentPassword" placeholder="Текущий пароль" required>
+                        <input type="password" id="newPassword" placeholder="Новый пароль" required>
+                        <input type="password" id="confirmPassword" placeholder="Подтвердите пароль" required>
+                        <button type="submit">Изменить пароль</button>
+                    </form>
+                    <div id="changePasswordMessage"></div>
+                </div>
+            </div>
+
+            <!-- Модальное окно избранного -->
+            <div id="favoritesModal" class="modal-window" style="display: none;">
+                <div class="modal-window-content">
+                    <span class="close-modal">&times;</span>
+                    <h2>Избранное</h2>
+                    <div id="favoritesList">
+                        <p style="text-align: center; color: #666;">Список избранных стран пуст</p>
+                    </div>
+                </div>
+            </div>
+
         </div>
     </header>
 
@@ -65,7 +232,10 @@
         </div>
     </div>
 
+    <!-- Подключение скриптов -->
     <script src="script.js"></script>
+    <script src="auth.js"></script>
+    <script src="profile.js"></script>
     <script src="js/translator.js"></script>
 </body>
 

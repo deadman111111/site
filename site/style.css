@@ -436,58 +436,84 @@ main {
     }
 }
 
+
+.d3 {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+}
+
+#authButtons {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 20px;
+}
+
+#authButtons a {
+    text-decoration: none;
+    color: black;
+    font-size: 24px;
+    transition: color 0.2s;
+}
+
+#authButtons a:hover {
+    color: var(--accent);
+}
+
+#userInfo {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 15px;
+}
+
 /* Адаптивность */
-/* Адаптация для 1400px и ниже */
-@media (max-width: 1400px) {
+
+/* === АДАПТАЦИЯ ДЛЯ 1750px И НИЖЕ === */
+@media (max-width: 1750px) {
     header {
-        margin: 30px 100px;
-        padding: 25px 40px;
+        margin: 30px 50px;
+        padding: 30px 40px;
     }
 
-    main {
-        margin: 0 100px 20px 100px;
-        height: 600px;
-    }
-
-    /* Контейнер - вертикальная колонка */
     .block {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        justify-content: center;
-        gap: 20px;
-        width: 100%;
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: center !important;
+        gap: 25px !important;
+        width: 100% !important;
     }
 
-    /* === СТРОКА 1: ЛОГОТИП === */
     .d2 {
+        order: 1 !important;
         position: static !important;
         transform: none !important;
-        left: auto;
-        right: auto;
-        order: 1;
-        width: auto;
-        margin: 0;
+        left: auto !important;
+        right: auto !important;
+        margin: 0 !important;
+        width: auto !important;
     }
 
     .d2 .logoimg {
-        width: 130px;
-        height: auto;
+        width: 150px !important;
+        height: auto !important;
     }
 
-    /* === СТРОКА 2: Рус | Поддержка | Инфо === */
     .d1 {
-        order: 2;
-        display: flex;
-        flex-direction: row;
-        flex-wrap: nowrap;
-        justify-content: center;
-        align-items: center;
-        gap: 20px;  /* РАВНОЕ расстояние между кнопками */
-        width: 100%;
+        order: 2 !important;
+        display: flex !important;
+        flex-direction: row !important;
+        flex-wrap: nowrap !important;
+        justify-content: center !important;
+        align-items: center !important;
+        gap: 25px !important;
+        width: 100% !important;
+        margin: 0 !important;
     }
 
-    /* Сброс десктопных отступов */
     .d1 button + button {
         margin-left: 0 !important;
     }
@@ -496,44 +522,44 @@ main {
         margin-left: 0 !important;
     }
 
-    /* === СТРОКА 3: Регистрация | Вход === */
     .d3 {
-        order: 3;
-        display: flex;
-        flex-direction: row;
-        flex-wrap: nowrap;
-        justify-content: center;
-        align-items: center;  /* ALIGN ITEMS CENTER */
-        gap: 20px;  /* Равное расстояние */
-        width: 100%;
+        order: 3 !important;
+        display: flex !important;
+        flex-direction: row !important;
+        flex-wrap: nowrap !important;
+        justify-content: center !important;
+        align-items: center !important;
+        gap: 25px !important;
+        width: 100% !important;
+        margin: 0 !important;
     }
 
     .d3 a {
         margin-right: 0 !important;
+        display: flex;
+        align-items: center;
     }
 
-    /* Размеры кнопок */
     .block button,
     .d3 button {
-        height: 55px;
-        font-size: 20px;
-        padding: 10px 18px;
-        white-space: nowrap;
+        height: 55px !important;
+        font-size: 20px !important;
+        padding: 10px 20px !important;
+        white-space: nowrap !important;
     }
 
     .block .imgg {
-        width: 38px;
-        height: 38px;
+        width: 38px !important;
+        height: 38px !important;
     }
 
     .info-btn {
-        width: 55px;
-        height: 55px;
-        padding: 0;
+        width: 55px !important;
+        height: 55px !important;
     }
 }
 
-/* Адаптация для 1280px и ниже */
+/* === АДАПТАЦИЯ ДЛЯ 1280px И НИЖЕ === */
 @media (max-width: 1280px) {
     header {
         margin: 25px 50px;
@@ -545,32 +571,32 @@ main {
     }
 
     .d2 .logoimg {
-        width: 120px;
+        width: 120px !important;
     }
 
     .d1, .d3 {
-        gap: 18px;
+        gap: 18px !important;
     }
 
     .block button,
     .d3 button {
-        height: 52px;
-        font-size: 19px;
-        padding: 10px 15px;
+        height: 52px !important;
+        font-size: 19px !important;
+        padding: 10px 15px !important;
     }
 
     .block .imgg {
-        width: 36px;
-        height: 36px;
+        width: 36px !important;
+        height: 36px !important;
     }
 
     .info-btn {
-        width: 52px;
-        height: 52px;
+        width: 52px !important;
+        height: 52px !important;
     }
 }
 
-/* Адаптация для 1024px и ниже */
+/* === АДАПТАЦИЯ ДЛЯ 1024px И НИЖЕ === */
 @media (max-width: 1024px) {
     header {
         margin: 20px 30px;
@@ -582,32 +608,32 @@ main {
     }
 
     .d2 .logoimg {
-        width: 110px;
+        width: 110px !important;
     }
 
     .d1, .d3 {
-        gap: 15px;
+        gap: 15px !important;
     }
 
     .block button,
     .d3 button {
-        height: 50px;
-        font-size: 18px;
-        padding: 8px 14px;
+        height: 50px !important;
+        font-size: 18px !important;
+        padding: 8px 14px !important;
     }
 
     .block .imgg {
-        width: 34px;
-        height: 34px;
+        width: 34px !important;
+        height: 34px !important;
     }
 
     .info-btn {
-        width: 50px;
-        height: 50px;
+        width: 50px !important;
+        height: 50px !important;
     }
 }
 
-/* Адаптация для 768px и ниже */
+/* === АДАПТАЦИЯ ДЛЯ 768px И НИЖЕ === */
 @media (max-width: 768px) {
     header {
         margin: 20px 15px;
@@ -618,33 +644,844 @@ main {
         margin: 0 15px 20px 15px;
     }
 
+    .block {
+        gap: 15px !important;
+    }
+
     .d2 .logoimg {
-        width: 100px;
+        width: 100px !important;
     }
 
     .d1, .d3 {
-        gap: 15px;
+        gap: 15px !important;
     }
 
     .block button,
     .d3 button {
-        height: 48px;
-        font-size: 17px;
-        padding: 8px 12px;
+        height: 48px !important;
+        font-size: 17px !important;
+        padding: 8px 12px !important;
     }
 
+.d3 {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 20px;
+}
+
+#authButtons {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 20px;
+}
+
+#userInfo {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 15px;
+}
+
+.d3 a {
+    text-decoration: none;
+    color: black;
+    font-size: 24px;
+    transition: color 0.2s;
+}
+
+.d3 a:hover {
+    color: var(--accent);
+}
+    
     .block .imgg {
-        width: 32px;
-        height: 32px;
+        width: 32px !important;
+        height: 32px !important;
     }
 
     .info-btn {
-        width: 48px;
-        height: 48px;
+        width: 48px !important;
+        height: 48px !important;
     }
 }
 
-/* Адаптация для 480px и ниже */
+
+/* === ВЫПАДАЮЩЕЕ МЕНЮ ПОЛЬЗОВАТЕЛЯ === */
+.user-menu {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.user-name-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    cursor: pointer;
+    padding: 10px 15px;
+    background: rgba(99, 197, 233, 0.2);
+    border-radius: 12px;
+    transition: all 0.3s;
+}
+
+.user-name-wrapper:hover {
+    background: rgba(99, 197, 233, 0.4);
+}
+
+.user-avatar-small {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid var(--accent);
+}
+
+.user-dropdown {
+    position: absolute;
+    top: calc(100% + 10px);
+    right: 0;
+    background: #6B6B6B; /* Серо-коричневый фон из дизайна */
+    border-radius: 16px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+    min-width: 257px;
+    padding: 20px;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-10px);
+    transition: all 0.3s;
+    z-index: 1000;
+}
+
+.user-dropdown.show {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+/* Элемент меню с аватаром */
+.dropdown-user-info {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 15px;
+    padding-bottom: 15px;
+    border-bottom: 2px solid #F83737; /* Красная линия из дизайна */
+}
+
+.dropdown-user-info img {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.dropdown-user-name {
+    font-family: 'Inter', Arial, sans-serif;
+    font-size: 24px;
+    font-weight: 400;
+    color: #FFFFFF;
+    line-height: 31.08px;
+}
+
+/* Элементы меню */
+.dropdown-item {
+    padding: 10px 15px;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    font-family: 'Inter', Arial, sans-serif;
+    font-size: 24px;
+    font-weight: 400;
+    color: #FFFFFF;
+    line-height: 31.08px;
+    margin-bottom: 5px;
+}
+
+.dropdown-item:hover {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 8px;
+}
+
+/* Разделительная линия */
+.dropdown-divider {
+    height: 0;
+    width: 202px;
+    border: none;
+    border-bottom: 3px solid #F83737; /* Красная линия из дизайна */
+    margin: 10px 0;
+}
+
+/* Кнопка выхода */
+.dropdown-logout {
+    padding: 10px 15px;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    font-family: 'Inter', Arial, sans-serif;
+    font-size: 24px;
+    font-weight: 400;
+    color: #FFFFFF;
+    line-height: 31.08px;
+    margin-top: 10px;
+}
+
+.dropdown-logout:hover {
+    background: rgba(248, 55, 55, 0.2); /* Легкий красный фон при наведении */
+    border-radius: 8px;
+}
+
+.profile-modal {
+    background: #96CFE4; /* Голубой фон как в дизайне */
+    max-width: 820px;
+    width: 90%;
+    border-radius: 16px;
+    padding: 40px;
+    text-align: center;
+    position: relative;
+}
+
+.profile-modal h2 {
+    font-family: 'Inter', Arial, sans-serif;
+    font-size: 36px;
+    font-weight: 400;
+    color: #FFFFFF;
+    margin: 0 0 30px 0;
+    text-align: center;
+}
+
+/* Аватар пользователя */
+.profile-avatar-section {
+    margin: 20px 0 30px 0;
+    position: relative;
+    display: inline-block;
+}
+
+.avatar-wrapper {
+    position: relative;
+    width: 147px;
+    height: 147px;
+    margin: 0 auto;
+    border-radius: 150.5px;
+    overflow: hidden;
+    border: 3px solid rgba(255, 255, 255, 0.5);
+}
+
+.profile-avatar {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 150.5px;
+}
+
+.avatar-overlay {
+    position: absolute;
+    bottom: 5px;
+    right: 5px;
+    width: 40px;
+    height: 40px;
+    background: var(--accent);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.3s;
+    border: 2px solid white;
+}
+
+.avatar-overlay:hover {
+    background: #4A9FB8;
+    transform: scale(1.1);
+}
+
+.camera-icon {
+    width: 20px;
+    height: 20px;
+    filter: brightness(0) invert(1);
+}
+
+/* Имя пользователя */
+.profile-username {
+    font-family: 'Inter', Arial, sans-serif;
+    font-size: 36px;
+    font-weight: 400;
+    color: #000000;
+    margin: 20px 0 30px 0;
+    text-align: center;
+}
+
+/* Секции профиля */
+.profile-section {
+    margin: 20px 0;
+    padding: 0;
+}
+
+/* Кнопки действий */
+.profile-action-btn {
+    background: transparent;
+    border: none;
+    font-family: 'Inter', Arial, sans-serif;
+    font-size: 32px;
+    font-weight: 400;
+    color: #000000;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 10px 20px;
+    margin: 15px auto;
+    transition: all 0.3s;
+    width: auto;
+}
+
+.profile-action-btn:hover {
+    transform: translateY(-2px);
+    opacity: 0.8;
+}
+
+.action-icon {
+    width: 24px;
+    height: 24px;
+    filter: brightness(0);
+}
+
+/* Информация о языке */
+.profile-info-item {
+    font-family: 'Inter', Arial, sans-serif;
+    font-size: 32px;
+    font-weight: 400;
+    color: #000000;
+    padding: 15px;
+    margin: 20px 0;
+    text-align: center;
+}
+
+.language-select {
+    padding: 8px 15px;
+    border: 2px solid var(--accent);
+    border-radius: 8px;
+    font-size: 24px;
+    font-family: 'Inter', Arial, sans-serif;
+    background: white;
+    cursor: pointer;
+    margin-left: 10px;
+    color: #000000;
+}
+
+.language-select:focus {
+    outline: none;
+    border-color: #4A9FB8;
+}
+
+/* Модальное окно - общие стили */
+.modal-window-content.profile-modal .close-modal {
+    position: absolute;
+    right: 20px;
+    top: 20px;
+    font-size: 36px;
+    color: #000000;
+    cursor: pointer;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    transition: all 0.2s;
+}
+
+.modal-window-content.profile-modal .close-modal:hover {
+    background: rgba(0, 0, 0, 0.1);
+    transform: rotate(90deg);
+}
+
+
+/* Кнопка с языком в синем блоке */
+#languageBtn {
+    background: var(--accent) !important;
+    color: black !important;
+    border: none !important;
+    padding: 15px 25px !important;
+    border-radius: 12px !important;
+    font-family: 'Inter', Arial, sans-serif;
+    font-size: 24px !important;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin: 20px auto;
+    transition: all 0.3s;
+    width: auto;
+}
+
+#languageBtn:hover {
+    background: #4A9FB8 !important;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(99, 197, 233, 0.4);
+}
+
+/* Выпадающий список языков */
+.language-select {
+    padding: 8px 15px;
+    border: 2px solid white;
+    border-radius: 8px;
+    font-size: 20px;
+    font-family: 'Inter', Arial, sans-serif;
+    background: white;
+    color: #2c3e50;
+    cursor: pointer;
+    margin-left: 10px;
+    outline: none;
+}
+
+.language-select option {
+    padding: 10px;
+    font-size: 18px;
+}
+
+/* Адаптация для мобильных */
+@media (max-width: 768px) {
+    #languageBtn {
+        flex-direction: column;
+        gap: 10px;
+        font-size: 18px !important;
+        padding: 12px 20px !important;
+    }
+    
+    .language-select {
+        margin-left: 0;
+        font-size: 18px;
+    }
+}
+
+
+/* Стили для модальных окон */
+.modal-window {
+    display: none;
+    position: fixed;
+    z-index: 3000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(5px);
+    animation: fadeIn 0.3s ease;
+}
+
+.modal-window-content {
+    background: #96CFE4;
+    margin: 5% auto;
+    padding: 0;
+    border-radius: 18px;
+    width: 640px;
+    max-width: 90%;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    position: relative;
+    animation: slideDown 0.4s ease;
+    overflow: hidden;
+}
+
+.modal-window-content h2 {
+    margin: 0;
+    padding: 30px 0 20px 0;
+    text-align: center;
+    font-size: 32px;
+    font-weight: 700;
+    color: #2c3e50;
+}
+
+.modal-window-content form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    padding: 0 40px 30px 40px;
+}
+
+.modal-window-content input {
+    padding: 15px 20px;
+    border: 1px solid #000000;
+    border-radius: 16px;
+    font-size: 16px;
+    background: #D9D9D9;
+    transition: all 0.3s;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.modal-window-content input:focus {
+    outline: none;
+    border-color: #63C5E9;
+    box-shadow: 0 0 10px rgba(99, 197, 233, 0.3);
+}
+
+.modal-window-content input::placeholder {
+    color: #666;
+}
+
+.modal-window-content button[type="submit"] {
+    margin-top: 15px;
+    padding: 15px;
+    background: #63C5E9;
+    border: none;
+    border-radius: 16px;
+    font-size: 18px;
+    font-weight: 600;
+    color: white;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.modal-window-content button[type="submit"]:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(99, 197, 233, 0.4);
+}
+
+.close-modal {
+    position: absolute;
+    right: 20px;
+    top: 20px;
+    font-size: 32px;
+    font-weight: 300;
+    cursor: pointer;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    transition: all 0.2s;
+    color: #2c3e50;
+    z-index: 10;
+}
+
+.close-modal:hover {
+    background: rgba(0, 0, 0, 0.1);
+    transform: rotate(90deg);
+}
+
+#regMessage, #loginMessage {
+    margin-top: 15px;
+    text-align: center;
+    font-size: 14px;
+    min-height: 20px;
+    padding: 0 40px 30px 40px;
+}
+
+.error {
+    color: #e74c3c;
+}
+
+.success {
+    color: #27ae60;
+}
+
+/* Стили для информации о пользователе */
+#userInfo {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+#userName {
+    font-size: 20px;
+    color: #2c3e50;
+    font-weight: 500;
+}
+
+#logoutBtn {
+    background: #e74c3c !important;
+    border: none;
+    border-radius: 12px;
+    padding: 10px 20px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+#logoutBtn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+/* Пульсация для кнопки регистрации */
+@keyframes pulse {
+    0%, 100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+    50% {
+        transform: scale(1.05);
+        opacity: 0.8;
+    }
+}
+
+#regBtn.pulse {
+    animation: pulse 2s infinite;
+}
+
+/* Кнопки в модальном окне ограничения */
+.limit-modal-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 20px 40px 30px 40px;
+}
+
+.limit-modal-buttons button {
+    padding: 12px 20px;
+    background: #63C5E9;
+    border: none;
+    border-radius: 16px;
+    font-size: 16px;
+    font-weight: 600;
+    color: white;
+    cursor: pointer;
+    transition: all 0.3s;
+    width: 100%;
+}
+
+.limit-modal-buttons button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(99, 197, 233, 0.4);
+}
+
+.limit-modal-text {
+    padding: 0 40px;
+    text-align: center;
+    color: #2c3e50;
+    font-size: 16px;
+    line-height: 1.5;
+}
+
+
+
+/* === АДАПТАЦИЯ ДЛЯ 1750px И НИЖЕ === */
+@media (max-width: 1750px) {
+    header {
+        margin: 30px 50px;
+        padding: 30px 40px;
+    }
+
+    /* Главный контейнер выстраиваем в колонку */
+    .block {
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: center !important;
+        gap: 25px !important; /* Отступ между строками */
+        width: 100% !important;
+    }
+
+    /* Строка 1: Логотип */
+    .d2 {
+        order: 1 !important;
+        position: static !important;
+        transform: none !important;
+        margin: 0 !important;
+    }
+
+    .d2 .logoimg {
+        width: 150px !important;
+        height: auto !important;
+    }
+
+    /* Строка 2: Рус, Поддержка, Инфо */
+    .d1 {
+        order: 2 !important;
+        display: flex !important;
+        flex-direction: row !important; /* В одну строку */
+        flex-wrap: nowrap !important;   /* Запрет переноса */
+        justify-content: center !important;
+        align-items: center !important;
+        gap: 25px !important;
+        width: 100% !important;
+        margin: 0 !important;
+    }
+
+    .d1 button + button {
+        margin-left: 0 !important; /* Убираем старые отступы */
+    }
+
+    .info-wrap {
+        margin-left: 0 !important;
+    }
+
+    /* Строка 3: Регистрация и Вход */
+    .d3 {
+        order: 3 !important;
+        display: flex !important;
+        flex-direction: row !important; /* В одну строку */
+        flex-wrap: nowrap !important;   /* Запрет переноса */
+        justify-content: center !important;
+        align-items: center !important;
+        gap: 25px !important; /* Равное расстояние между кнопками */
+        width: 100% !important;
+        margin: 0 !important;
+    }
+
+    /* Убираем старые отступы у ссылок внутри d3 */
+    .d3 a {
+        margin-right: 0 !important;
+    }
+
+    /* Размеры кнопок */
+    .block button,
+    .d3 button {
+        height: 55px !important;
+        font-size: 20px !important;
+        padding: 10px 20px !important;
+        white-space: nowrap !important;
+    }
+
+    .d3 a {
+        font-size: 20px !important;
+        padding: 10px 20px !important;
+    }
+
+    .block .imgg {
+        width: 38px !important;
+        height: 38px !important;
+    }
+
+    .info-btn {
+        width: 55px !important;
+        height: 55px !important;
+    }
+}
+
+/* === АДАПТАЦИЯ ДЛЯ 1280px И НИЖЕ === */
+@media (max-width: 1280px) {
+    header {
+        margin: 25px 50px;
+        padding: 25px 30px;
+    }
+
+    main {
+        margin: 0 50px 20px 50px;
+    }
+
+    .d2 .logoimg {
+        width: 120px !important;
+    }
+
+    .d1, .d3 {
+        gap: 18px !important;
+    }
+
+    .block button,
+    .d3 button {
+        height: 52px !important;
+        font-size: 19px !important;
+        padding: 10px 15px !important;
+    }
+
+    .d3 a {
+        font-size: 19px !important;
+    }
+
+    .block .imgg {
+        width: 36px !important;
+        height: 36px !important;
+    }
+
+    .info-btn {
+        width: 52px !important;
+        height: 52px !important;
+    }
+}
+
+/* === АДАПТАЦИЯ ДЛЯ 1024px И НИЖЕ === */
+@media (max-width: 1024px) {
+    header {
+        margin: 20px 30px;
+        padding: 20px 20px;
+    }
+
+    main {
+        margin: 0 30px 20px 30px;
+    }
+
+    .d2 .logoimg {
+        width: 110px !important;
+    }
+
+    .d1, .d3 {
+        gap: 15px !important;
+    }
+
+    .block button,
+    .d3 button {
+        height: 50px !important;
+        font-size: 18px !important;
+        padding: 8px 14px !important;
+    }
+
+    .d3 a {
+        font-size: 18px !important;
+    }
+
+    .block .imgg {
+        width: 34px !important;
+        height: 34px !important;
+    }
+
+    .info-btn {
+        width: 50px !important;
+        height: 50px !important;
+    }
+}
+
+/* === АДАПТАЦИЯ ДЛЯ 768px И НИЖЕ === */
+@media (max-width: 768px) {
+    header {
+        margin: 20px 15px;
+        padding: 20px 15px;
+    }
+
+    main {
+        margin: 0 15px 20px 15px;
+    }
+
+    .block {
+        gap: 15px !important;
+    }
+
+    .d2 .logoimg {
+        width: 100px !important;
+    }
+
+    .d1, .d3 {
+        gap: 15px !important;
+    }
+
+    .block button,
+    .d3 button {
+        height: 48px !important;
+        font-size: 17px !important;
+        padding: 8px 12px !important;
+    }
+
+    .d3 a {
+        font-size: 17px !important;
+    }
+
+    .block .imgg {
+        width: 32px !important;
+        height: 32px !important;
+    }
+
+    .info-btn {
+        width: 48px !important;
+        height: 48px !important;
+    }
+}
+
+/* === АДАПТАЦИЯ ДЛЯ 480px И НИЖЕ === */
 @media (max-width: 480px) {
     header {
         margin: 15px 10px;
@@ -655,29 +1492,38 @@ main {
         margin: 0 10px 20px 10px;
     }
 
+    .block {
+        gap: 12px !important;
+    }
+
     .d2 .logoimg {
-        width: 90px;
+        width: 90px !important;
     }
 
     .d1, .d3 {
-        gap: 12px;
+        gap: 10px !important;
+        /* На самых маленьких экранах разрешаем перенос, если кнопки не влезают */
+        flex-wrap: wrap !important; 
     }
 
     .block button,
     .d3 button {
-        height: 45px;
-        font-size: 16px;
-        padding: 8px 10px;
+        height: 45px !important;
+        font-size: 16px !important;
+        padding: 6px 10px !important;
+    }
+
+    .d3 a {
+        font-size: 16px !important;
     }
 
     .block .imgg {
-        width: 28px;
-        height: 28px;
+        width: 28px !important;
+        height: 28px !important;
     }
 
     .info-btn {
-        width: 45px;
-        height: 45px;
+        width: 45px !important;
+        height: 45px !important;
     }
 }
-
