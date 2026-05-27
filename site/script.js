@@ -530,6 +530,48 @@ function closeFavoritesModal() {
     }
 }
 
+
+const supportBtn = document.getElementById('supportBtn');
+const supportPopup = document.getElementById('supportPopup');
+const supportClose = document.querySelector('.support-popup__close');
+
+if (supportBtn && supportPopup) {
+    // Открытие/закрытие по кнопке
+    supportBtn.addEventListener('click', function(e) {
+        e.stopPropagation();
+        supportPopup.classList.toggle('show');
+        supportPopup.setAttribute('aria-hidden', !supportPopup.classList.contains('show'));
+    });
+
+    // Закрытие по крестику
+    if (supportClose) {
+        supportClose.addEventListener('click', function(e) {
+            e.stopPropagation();
+            supportPopup.classList.remove('show');
+            supportPopup.setAttribute('aria-hidden', 'true');
+        });
+    }
+
+    // Закрытие по клику вне попапа
+    document.addEventListener('click', function(e) {
+        if (supportPopup.classList.contains('show') && 
+            !supportPopup.contains(e.target) && 
+            !supportBtn.contains(e.target)) {
+            supportPopup.classList.remove('show');
+            supportPopup.setAttribute('aria-hidden', 'true');
+        }
+    });
+
+    // Закрытие по ESC
+    document.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape' && supportPopup.classList.contains('show')) {
+            supportPopup.classList.remove('show');
+            supportPopup.setAttribute('aria-hidden', 'true');
+        }
+    });
+}
+
+
 // Экспорт функций
 window.updateFavoriteButton = updateFavoriteButton;
 window.setupFavoriteButton = setupFavoriteButton;

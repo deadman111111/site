@@ -17,28 +17,87 @@
 
     <header>
         <div class="block">
-            <div class="d1">
-                <button data-lang-btn>Рус <img src="img/globus.png" alt="" class="imgg"></button>
-                <button data-i18n="header.support">Поддержка <img src="img/robot.png" alt="" class="imgg"></button>
-                <div class="info-wrap">
-                    <button id="infoBtn" type="button" aria-label="Информация" class="info-btn">
-                        <img src="img/info.png" alt="" class="imgg">
-                    </button>
+        <div class="d1">
+            <button data-lang-btn>Рус <img src="img/globus.png" alt="" class="imgg"></button>
+            
+            <div class="support-wrap">
+                <button id="supportBtn" type="button" aria-label="Поддержка" class="support-btn">
+                    <span data-i18n="header.support">Поддержка</span>
+                    <img src="img/robot.png" alt="" class="imgg">
+                </button>
 
-                    <div class="info-popup" id="infoPopup" aria-hidden="true">
-                        <div class="info-popup__title" data-i18n="header.infoTitle">Краткая информация</div>
-                        <div class="info-popup__text" data-i18n="header.infoText">
-                            Нажмите на точку на карте, чтобы узнать информацию о визовых требованиях страны.
-                            <br><br>
-                            🟢 Зелёная — без визы
-                            <br>
-                            🟡 Жёлтая — лёгкая виза
-                            <br>
-                            🔴 Красная — сложная виза
-                        </div>
+                <div class="support-popup" id="supportPopup" aria-hidden="true">
+                    <div class="support-popup__header">
+                        <div class="support-popup__title">Поддержка TripMap</div>
+                        <span class="support-popup__close" aria-label="Закрыть">&times;</span>
+                    </div>
+                    
+                    <div class="support-popup__body">
+                        <p class="support-popup__text">
+                            Возникли вопросы или нашли ошибку? Мы всегда на связи и готовы помочь!
+                        </p>
+
+                        <!-- Telegram бот -->
+                        <a href="https://t.me/TripMapSupportBot" target="_blank" class="support-link telegram-link">
+                            <div class="support-icon telegram-icon">
+                                <svg viewBox="0 0 24 24" fill="currentColor">
+                                    <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69.01-.03.01-.14-.07-.2-.08-.06-.19-.04-.27-.02-.12.02-1.96 1.25-5.54 3.69-.52.36-1 .53-1.42.52-.47-.01-1.37-.26-2.03-.48-.82-.27-1.47-.42-1.42-.88.03-.24.37-.49 1.02-.75 3.99-1.73 6.65-2.87 7.99-3.44 3.8-1.6 4.59-1.87 5.1-1.88.11 0 .37.03.54.17.14.12.18.28.2.45-.02.07-.02.13-.03.23z"/>
+                                </svg>
+                            </div>
+                            <div class="support-link-info">
+                                <span class="support-link-title">Telegram бот</span>
+                                <span class="support-link-desc">@TripMapSupportBot</span>
+                            </div>
+                        </a>
+
+                        <!-- Email -->
+                        <a href="mailto:dimochkapotapov@gmail.com" class="support-link email-link">
+                            <div class="support-icon email-icon">
+                                <svg viewBox="0 0 24 24" fill="currentColor">
+                                    <path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/>
+                                </svg>
+                            </div>
+                            <div class="support-link-info">
+                                <span class="support-link-title">Email</span>
+                                <span class="support-link-desc">dimochkapotapov@gmail.com</span>
+                            </div>
+                        </a>
+
+                        <!-- Горячая линия -->
+                        <a href="tel:+7(999) 999-99-99" class="support-link phone-link">
+                            <div class="support-icon phone-icon">
+                                <svg viewBox="0 0 24 24" fill="currentColor">
+                                    <path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/>
+                                </svg>
+                            </div>
+                            <div class="support-link-info">
+                                <span class="support-link-title">Горячая линия</span>
+                                <span class="support-link-desc">+7(999) 999-99-99</span>
+                            </div>
+                        </a>
                     </div>
                 </div>
             </div>
+
+            <div class="info-wrap">
+                <button id="infoBtn" type="button" aria-label="Информация" class="info-btn">
+                    <img src="img/info.png" alt="" class="imgg">
+                </button>
+
+                <div class="info-popup" id="infoPopup" aria-hidden="true">
+                    <div class="info-popup__title" data-i18n="header.infoTitle">Краткая информация</div>
+                    <div class="info-popup__text" data-i18n="header.infoText">
+                        Нажмите на точку на карте, чтобы узнать информацию о визовых требованиях страны.
+                        <br><br>
+                        🟢 Зелёная — без визы
+                        <br>
+                        🟡 Жёлтая — лёгкая виза
+                        <br>
+                        🔴 Красная — сложная виза
+                    </div>
+                </div>
+            </div>
+        </div>
 
             <div class="d2">
                 <img src="img/tripmap.png" alt="TripMap Logo" class="logoimg">

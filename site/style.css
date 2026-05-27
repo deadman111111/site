@@ -1620,6 +1620,226 @@ main {
     letter-spacing: 0.5px;
 }
 
+/* ===== ОБЁРТКА ПОДДЕРЖКИ ===== */
+.support-wrap {
+    position: relative;
+    display: inline-block;
+}
+
+.support-btn {
+    margin-left: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    padding: 10px 16px;
+    border-radius: 12px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    font-weight: 500;
+    color: #2d3436;
+    transition: all 0.3s ease;
+    white-space: nowrap;
+}
+
+.support-btn:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.support-popup {
+    position: absolute;
+    top: calc(100% + 12px);
+    left: 50%;
+    transform: translateX(-50%) translateY(-10px);
+    background: white;
+    border-radius: 16px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15), 0 0 0 1px rgba(0, 0, 0, 0.05);
+    width: 340px;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    z-index: 100;
+    overflow: hidden;
+}
+
+.support-popup.show {
+    opacity: 1;
+    visibility: visible;
+    transform: translateX(-50%) translateY(0);
+}
+
+/* Стрелочка сверху */
+.support-popup::before {
+    content: '';
+    position: absolute;
+    top: -8px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 16px;
+    height: 16px;
+    background: white;
+    border-radius: 3px;
+    box-shadow: -2px -2px 4px rgba(0, 0, 0, 0.05);
+    transform: translateX(-50%) rotate(45deg);
+}
+
+.support-popup__header {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    padding: 16px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.support-popup__title {
+    color: white;
+    font-size: 16px;
+    font-weight: 700;
+    margin: 0;
+    letter-spacing: 0.3px;
+}
+
+.support-popup__close {
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 22px;
+    cursor: pointer;
+    width: 28px;
+    height: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    transition: all 0.2s;
+    line-height: 1;
+}
+
+.support-popup__close:hover {
+    color: white;
+    background: rgba(255, 255, 255, 0.2);
+}
+
+.support-popup__body {
+    padding: 18px 20px 20px;
+}
+
+.support-popup__text {
+    margin: 0 0 18px;
+    font-size: 14px;
+    line-height: 1.5;
+    color: #636e72;
+}
+
+/* Ссылки поддержки */
+.support-link {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 14px;
+    border-radius: 12px;
+    text-decoration: none;
+    color: inherit;
+    margin-bottom: 10px;
+    transition: all 0.2s ease;
+    border: 1px solid transparent;
+}
+
+.support-link:last-child {
+    margin-bottom: 0;
+}
+
+.support-link:hover {
+    background: #f8f9fa;
+    border-color: #e9ecef;
+    transform: translateX(2px);
+}
+
+.support-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.telegram-icon {
+    background: linear-gradient(135deg, #0088cc, #00aced);
+    color: white;
+}
+
+.telegram-icon svg {
+    width: 22px;
+    height: 22px;
+}
+
+.email-icon {
+    background: linear-gradient(135deg, #ea4335, #fbbc05);
+    color: white;
+}
+
+.email-icon svg {
+    width: 20px;
+    height: 20px;
+}
+
+.phone-icon {
+    background: linear-gradient(135deg, #34a853, #4285f4);
+    color: white;
+}
+
+.phone-icon svg {
+    width: 20px;
+    height: 20px;
+}
+
+.schedule-icon {
+    background: linear-gradient(135deg, #9c27b0, #e040fb);
+    color: white;
+}
+
+.schedule-icon svg {
+    width: 20px;
+    height: 20px;
+}
+
+.support-link-info {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.support-link-title {
+    font-size: 14px;
+    font-weight: 600;
+    color: #2d3436;
+}
+
+.support-link-desc {
+    font-size: 12px;
+    color: #636e72;
+}
+
+/* Время работы */
+.support-schedule {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 12px 14px;
+    border-radius: 12px;
+    background: #f8f9fa;
+    border: 1px solid #e9ecef;
+}
+
+.support-schedule-info {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+
+
 /* Адаптивность */
 @media (max-width: 600px) {
     #favoritesModal .modal-window-content {
@@ -1660,6 +1880,23 @@ main {
     .btn-view, .btn-remove {
         padding: 7px 14px;
         font-size: 12px;
+    }
+        .support-popup {
+        position: fixed;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%) scale(0.9);
+        width: 90%;
+        max-width: 340px;
+        z-index: 1000;
+    }
+    
+    .support-popup.show {
+        transform: translate(-50%, -50%) scale(1);
+    }
+    
+    .support-popup::before {
+        display: none;
     }
 }
 
