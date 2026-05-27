@@ -164,6 +164,7 @@ function init() {
 
         pl.events.add('click', function () {
             openCountryModal(key);
+
         });
 
         pl.events.add('mouseenter', function () {
@@ -181,6 +182,8 @@ function init() {
 
         myMap.geoObjects.add(pl);
     });
+
+    setupFavoriteButton();  
 }
 
 // Тултип карты
@@ -258,6 +261,14 @@ function openCountryModal(countryKey) {
     
     const infoPopupEl = document.getElementById("infoPopup");
     if (infoPopupEl) infoPopupEl.classList.remove("show");
+
+    // Сохраняем текущую страну
+    modal.dataset.currentCountry = countryKey;
+
+    // Обновляем кнопку избранного если пользователь авторизован
+    if (localStorage.getItem('currentUser')) {
+        updateFavoriteButton(countryKey);
+}
 }
 
 // Функция закрытия модального окна страны
@@ -348,3 +359,182 @@ window.addEventListener('languageChanged', function(e) {
     }
   }
 });
+
+// ===== ФУНКЦИИ ДЛЯ ИЗБРАННОГО =====
+
+// Обновление состояния кнопки избранного
+function updateFavoriteButton(countryKey) {
+    const favoriteBtn = document.getElementById('favoriteBtn');
+    if (!favoriteBtn) return;
+    
+    const user = JSON.parse(localStorage.getItem('currentUser'));
+    if (!user) {
+        favoriteBtn.style.display = 'none';
+        return;
+    }
+    
+    favoriteBtn.style.display = 'flex';
+    
+    // Проверяем, есть ли страна в избранном
+    fetch(`/api/favorites/check/${user.id}/${countryKey}`)
+        .then(res => res.json())
+        .then(data => {
+            if (data.isFavorite) {
+                favoriteBtn.innerHTML = '<span class="heart-icon">❤️</span><span class="favorite-text">В избранном</span>';
+                favoriteBtn.classList.add('active');
+            } else {
+                favoriteBtn.innerHTML = '<span class="heart-icon">🤍</span><span class="favorite-text">Добавить в избранное</span>';
+                favoriteBtn.classList.remove('active');
+            }
+        })
+        .catch(err => console.error('Error checking favorite:', err));
+}
+
+// Обработчик клика по кнопке избранного
+function setupFavoriteButton() {
+    const favoriteBtn = document.getElementById('favoriteBtn');
+    if (!favoriteBtn) return;
+    
+    favoriteBtn.addEventListener('click', function() {
+        const user = JSON.parse(localStorage.getItem('currentUser'));
+        if (!user) {
+            if (typeof openAuthModal === 'function') openAuthModal('limitModal');
+            return;
+        }
+        
+        const countryKey = modal.dataset.currentCountry;
+        if (!countryKey) return;
+        
+        const country = countryData[countryKey];
+        const visaType = country?.visaType || 'easy';
+        const isFavorite = favoriteBtn.classList.contains('active');
+        
+        const url = isFavorite ? '/api/favorites/remove' : '/api/favorites/add';
+        const method = isFavorite ? 'DELETE' : 'POST';
+        
+        fetch(url, {
+            method: method,
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ 
+                userId: user.id, 
+                countryKey: countryKey,
+                visaType: visaType
+            })
+        })
+        .then(res => res.json())
+        .then(data => {
+            updateFavoriteButton(countryKey);
+            // Если открыто модальное избранного — обновляем список
+            const favModal = document.getElementById('favoritesModal');
+            if (favModal && favModal.style.display === 'block') {
+                loadFavorites(user.id);
+            }
+        })
+        .catch(err => console.error('Error:', err));
+    });
+}
+
+// Загрузка списка избранного
+function loadFavorites(userId) {
+    const favoritesList = document.getElementById('favoritesList');
+    if (!favoritesList) return;
+    
+    favoritesList.innerHTML = '<p style="text-align:center;padding:20px;color:#666;">Загрузка...</p>';
+    
+    fetch(`/api/favorites/${userId}`)
+        .then(res => res.json())
+        .then(data => {
+            if (!data.favorites || data.favorites.length === 0) {
+                favoritesList.innerHTML = '<p style="text-align:center;color:#666;padding:20px;">У вас пока нет избранных стран</p>';
+                return;
+            }
+            
+            const lang = localStorage.getItem('lang') || 'ru';
+            const html = data.favorites.map(fav => {
+                const name = lang === 'en' && window.countryNamesEn && window.countryNamesEn[fav.countryKey] 
+                    ? window.countryNamesEn[fav.countryKey] 
+                    : fav.countryName;
+                
+                const visaClass = fav.visaType === 'easy' ? 'easy' : fav.visaType === 'medium' ? 'medium' : 'hard';
+                const visaText = lang === 'en' 
+                    ? (fav.visaType === 'easy' ? 'Easy' : fav.visaType === 'medium' ? 'Medium' : 'Hard')
+                    : (fav.visaType === 'easy' ? 'Лёгкая' : fav.visaType === 'medium' ? 'Средняя' : 'Сложная');
+                
+                return `
+                    <div class="favorite-item" data-country="${fav.countryKey}">
+                        <div class="favorite-info">
+                            <h4>${name}</h4>
+                            <span class="visa-badge ${visaClass}">${visaText}</span>
+                        </div>
+                        <div class="favorite-actions">
+                            <button class="btn-view" onclick="viewFavoriteCountry('${fav.countryKey}')">Посмотреть</button>
+                            <button class="btn-remove" onclick="removeFromFavorites('${userId}', '${fav.countryKey}')">Удалить</button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+            
+            favoritesList.innerHTML = html;
+        })
+        .catch(err => {
+            console.error('Error loading favorites:', err);
+            favoritesList.innerHTML = '<p style="text-align:center;color:#c62828;padding:20px;">Ошибка загрузки</p>';
+        });
+}
+
+function viewFavoriteCountry(countryKey) {
+    closeFavoritesModal();
+    if (typeof openCountryModal === 'function') {
+        openCountryModal(countryKey);
+    }
+}
+
+function removeFromFavorites(userId, countryKey) {
+    if (!confirm('Удалить эту страну из избранного?')) return;
+    
+    fetch('/api/favorites/remove', {
+        method: 'DELETE',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ userId, countryKey })
+    })
+    .then(res => res.json())
+    .then(data => {
+        loadFavorites(userId);
+    })
+    .catch(err => {
+        console.error('Error:', err);
+        alert('Ошибка при удалении');
+    });
+}
+
+function openFavoritesModal() {
+    const user = JSON.parse(localStorage.getItem('currentUser'));
+    if (!user) {
+        if (typeof openAuthModal === 'function') openAuthModal('limitModal');
+        return;
+    }
+    
+    const modal = document.getElementById('favoritesModal');
+    if (modal) {
+        modal.style.display = 'block';
+        document.body.style.overflow = 'hidden';
+        loadFavorites(user.id);
+    }
+}
+
+function closeFavoritesModal() {
+    const modal = document.getElementById('favoritesModal');
+    if (modal) {
+        modal.style.display = 'none';
+        document.body.style.overflow = '';
+    }
+}
+
+// Экспорт функций
+window.updateFavoriteButton = updateFavoriteButton;
+window.setupFavoriteButton = setupFavoriteButton;
+window.loadFavorites = loadFavorites;
+window.viewFavoriteCountry = viewFavoriteCountry;
+window.removeFromFavorites = removeFromFavorites;
+window.openFavoritesModal = openFavoritesModal;
+window.closeFavoritesModal = closeFavoritesModal;

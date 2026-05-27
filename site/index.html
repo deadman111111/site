@@ -203,12 +203,27 @@
             </div>
 
             <!-- Модальное окно избранного -->
-            <div id="favoritesModal" class="modal-window" style="display: none;">
+            <div id="favoritesModal" class="modal-window">
                 <div class="modal-window-content">
-                    <span class="close-modal">&times;</span>
-                    <h2>Избранное</h2>
+                    <!-- Шапка с заголовком -->
+                    <div class="favorites-header">
+                        <span class="close-modal">&times;</span>
+                        <h2>❤️ Избранное</h2>
+                    </div>
+
+                    <!-- Список избранного -->
                     <div id="favoritesList">
-                        <p style="text-align: center; color: #666;">Список избранных стран пуст</p>
+                        <div class="favorites-empty">
+                            <div class="empty-icon">🗺️</div>
+                            <p>У вас пока нет избранных стран</p>
+                            <p style="font-size: 13px; margin-top: 8px; color: #bbb;">Нажимайте на сердечко в карточке страны, чтобы добавить её сюда</p>
+                        </div>
+                    </div>
+
+                    <!-- Футер с сердечком -->
+                    <div class="favorites-footer">
+                        <span class="heart-icon"></span>
+                        <p>Ваши любимые страны</p>
                     </div>
                 </div>
             </div>
@@ -228,6 +243,12 @@
             <h2 id="modalTitle" data-i18n="modal.defaultTitle">Страна</h2>
             <div id="modalContent" data-i18n="modal.defaultContent">
                 Здесь будет информация о стране: виза, въезд, требования и т.п.
+            </div>
+            <div class="modal-footer" style="margin-top: 20px; padding-top: 20px; border-top: 1px solid #eee;">
+                <button id="favoriteBtn" class="favorite-btn" style="display: none; width: 100%; padding: 12px; background: #f8f9fa; border: 2px solid #ddd; border-radius: 8px; cursor: pointer; font-size: 14px; display: flex; align-items: center; justify-content: center; gap: 8px; transition: all 0.3s;">
+                    <span class="heart-icon" style="font-size: 18px;">🤍</span>
+                    <span class="favorite-text">Добавить в избранное</span>
+                </button>
             </div>
         </div>
     </div>
